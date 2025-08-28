@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Shop Manager - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>🛍️ Retail Manager Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span id="userInfo">Welcome, Admin!</span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <!-- Shop Selection -->
+        <div class="shop-selector">
+            <h3>Select Shop to Manage:</h3>
+            <select id="shopSelect">
+                <option value="electronics">Electronics Store</option>
+                <option value="clothing">Clothing Store</option>
+                <option value="both">Both Stores</option>
+            </select>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+            <!-- Inventory Card -->
+            <div class="dashboard-card">
+                <h3>📦 Inventory</h3>
+                <p>Manage your products and stock levels</p>
+                <button onclick="showSection('inventory')" class="card-btn">Manage Inventory</button>
+            </div>
+
+            <!-- Sales Card -->
+            <div class="dashboard-card">
+                <h3>💰 Point of Sale</h3>
+                <p>Process sales and generate receipts</p>
+                <button onclick="showSection('sales')" class="card-btn">Start Sale</button>
+            </div>
+
+            <!-- Customers Card -->
+            <div class="dashboard-card">
+                <h3>👥 Customers</h3>
+                <p>Manage frequent buyers database</p>
+                <button onclick="showSection('customers')" class="card-btn">Manage Customers</button>
+            </div>
+
+            <!-- Reports Card -->
+            <div class="dashboard-card">
+                <h3>📊 Reports</h3>
+                <p>View sales and profit reports</p>
+                <button onclick="showSection('reports')" class="card-btn">View Reports</button>
+            </div>
+        </div>
+
+        <!-- Content Sections (initially hidden) -->
+        <div id="contentSections">
+            <!-- Inventory Section -->
+            <div id="inventorySection" class="content-section hidden">
+                <h2>Inventory Management</h2>
+                <p>Inventory features coming soon...</p>
+            </div>
+
+            <!-- Sales Section -->
+            <div id="salesSection" class="content-section hidden">
+                <h2>Point of Sale</h2>
+                <p>POS system coming soon...</p>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customersSection" class="content-section hidden">
+                <h2>Customer Management</h2>
+                <p>Customer features coming soon...</p>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="content-section hidden">
+                <h2>Reports & Analytics</h2>
+                <p>Reporting features coming soon...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
