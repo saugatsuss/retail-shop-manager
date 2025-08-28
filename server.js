@@ -1,16 +1,16 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config(); // Loads variables from .env file
+require('dotenv').config();
 
-const db = require('./config/database'); // Import database connection
-const authRoutes = require('./routes/auth'); // We will create this next
+const db = require('./config/database'); 
+// const authRoutes = require('./routes/auth'); // COMMENT THIS OUT FOR NOW
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ===== MIDDLEWARE =====
-app.use(cors()); // Enable Cross-Origin Resource Sharing
-app.use(express.json()); // Allows the server to parse JSON data from requests
+app.use(cors());
+app.use(express.json());
 
 // Test database connection
 db.authenticate()
@@ -18,13 +18,11 @@ db.authenticate()
   .catch(err => console.log('Error: ' + err));
 
 // ===== ROUTES =====
-// A simple test route to see if the server is working
 app.get('/', (req, res) => {
   res.json({ message: 'Retail Shop Manager API is running!' });
 });
 
-// We will mount our auth routes at /api/auth
-app.use('/api/auth', authRoutes);
+// app.use('/api/auth', authRoutes); // COMMENT THIS OUT FOR NOW
 
 // ===== START SERVER =====
 app.listen(PORT, () => {
